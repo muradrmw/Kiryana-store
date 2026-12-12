@@ -114,7 +114,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .brand-title{font-size:20px;font-weight:800;letter-spacing:.6px;background:linear-gradient(180deg,#fff,#f6e4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-logo{box-shadow:0 0 0 2px rgba(228,176,74,.7),0 6px 18px rgba(0,0,0,.4)}
 .brand-badge{background:linear-gradient(135deg,var(--gold),#b8790f);color:#1a1202;font-weight:800;letter-spacing:.8px}
-.card{background:linear-gradient(180deg,var(--surface),var(--surface-soft));border:1px solid var(--border);border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 28px rgba(8,30,20,.08);animation:cineIn .45s cubic-bezier(.2,.8,.2,1) both}
+.card{background:linear-gradient(180deg,var(--surface),var(--surface-soft));border:1px solid var(--border);border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 28px rgba(8,30,20,.08);animation:cineIn .45s cubic-bezier(.2,.8,.2,1)}
 .grid .card{border-top:3px solid var(--gold)}
 .big{font-size:24px;font-weight:800;letter-spacing:-.3px}
 h3{letter-spacing:.2px}
@@ -128,11 +128,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 #bnav{background:rgba(10,30,22,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(228,176,74,.35);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 #bnav button{color:#9fb8ab}
 #bnav button.on,#bnav button:hover{color:var(--gold2);background:rgba(228,176,74,.12)}
-@keyframes cineIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cineIn{from{transform:translateY(8px)}to{transform:none}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 @keyframes drift{0%{transform:translate(-8%,-6%) scale(1)}100%{transform:translate(8%,6%) scale(1.15)}}
 /* cinematic lock */
-#lk{background:radial-gradient(1000px 700px at 50% 0,#0c3b27 0%,#04120c 60%,#020805 100%);overflow:hidden;animation:cineIn .5s ease both}
+#lk{background:radial-gradient(1000px 700px at 50% 0,#0c3b27 0%,#04120c 60%,#020805 100%);overflow:hidden;}
 .lkglow{position:absolute;width:140vmax;height:140vmax;left:-20vmax;top:-60vmax;background:radial-gradient(circle,rgba(228,176,74,.16),transparent 55%);animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
 .lkbox{position:relative;background:rgba(255,255,255,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(246,213,138,.28);border-radius:28px;padding:28px 22px;max-width:360px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.12) inset;color:#fff}
 .lkbox.shake{animation:shake .4s}
@@ -1242,4 +1242,4 @@ if(closed)h+=row('🌙 Sham ko gin kar',`<b>${rs(r.act)}</b>`)+row('Farq',diffTa
 else h+=`<label>🌙 Sham ko gin kar kitne hain?</label><input id="act" type="number" min="0" placeholder="Sham ko gin kar raqam"><button onclick="closeDay()">Cash band karein</button>`;
 return h+'</div>'}
 V.Cash=()=>{ensure();const closeRows=D.close.map((c,idx)=>[c,idx]).filter(([c])=>c.exp!==undefined||c.open!==undefined).slice(-20).reverse();return cashCard()+`<div class="card"><h3>📋 Pichli cash closing / opening</h3>${closeRows.map(([c,idx])=>row(date(c.t)+' · '+(c.open!==undefined?'Subah '+rs(c.open)+(c.act!==undefined?' → Sham '+rs(c.act):' (Open)'):'Hona chahiye '+rs(c.exp)),`${c.diff!==undefined?diffTag(c.diff):'<span class="pill">Open</span>'} <button class="s g" onclick="editCloseRec(${idx})">Edit</button> <button class="s r" onclick="delCloseRec(${idx})">Delete</button>`)).join('')||'Abhi koi record nahi'}</div>`};
-async function scan(){if(!('BarcodeDetector'in window)||!navigator.mediaDevices)return alert('Is browser mein camera scan nahi chalta. Android Chrome try karein ya barcode likhein.');stopScan();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('cam');if(!v)retu
+async function scan(){if(!('BarcodeDetector'in window)||!navigator.mediaDevices)return alert('Is browser mein camera scan nahi chalta. Android Chrome try karein ya barcode likhein.');stopScan();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('cam');if(!v)return stopScan();v.srcObject=stream;v.hidden=false;await v.
